@@ -4,8 +4,8 @@
 
 # Authoritative Response Component (ARC)
 
-[![Go](https://img.shields.io/github/go-mod/go-version/bitcoin-sv/arc?v=3)](https://golang.org/)
-[![Release](https://img.shields.io/github/release-pre/bitcoin-sv/arc.svg?logo=github&style=flat&v=3)](https://github.com/bitcoin-sv/arc/releases)
+[![Go](https://img.shields.io/github/go-mod/go-version/bsv-blockchain/arc?v=3)](https://golang.org/)
+[![Release](https://img.shields.io/github/release-pre/bsv-blockchain/arc.svg?logo=github&style=flat&v=3)](https://github.com/bsv-blockchain/arc/releases)
 [![Report](https://goreportcard.com/badge/github.com/bitcoin-sv/arc?style=flat&v=3)](https://goreportcard.com/report/github.com/bitcoin-sv/arc)
 [![Makefile Included](https://img.shields.io/badge/Makefile-Supported%20-brightgreen?=flat&logo=probot&v=3)](Makefile)
 <br>
@@ -19,6 +19,8 @@
 <br/>
 
 </div>
+
+> **Note:** ARC is in maintenance mode. For new integrations, use [broadcaster](https://github.com/bsv-blockchain/broadcaster): a Teranode-native, P2P-first transaction broadcaster with an ARC-compatible API.
 
 ARC is a transaction processor for Bitcoin that keeps track of the life cycle of a transaction as it is processed by the Bitcoin network. Next to the mining status of a transaction, ARC also keeps track of the various states that a transaction can be in.
 
@@ -63,7 +65,7 @@ ARC is a transaction processor for Bitcoin that keeps track of the life cycle of
 
 ## Documentation
 
-- Find full documentation at [https://bitcoin-sv.github.io/arc](https://bitcoin-sv.github.io/arc)
+- Find full documentation at [https://bsv-blockchain.github.io/arc](https://bsv-blockchain.github.io/arc)
 
 ## Configuration
 
@@ -151,13 +153,13 @@ The API http server as well as all gRPC servers of each service has dual-stack c
 
 ### API
 
-API is the REST API microservice for interacting with ARC. See the [API documentation](https://bitcoin-sv.github.io/arc/api.html) for more information.
+API is the REST API microservice for interacting with ARC. See the [API documentation](https://bsv-blockchain.github.io/arc/api.html) for more information.
 
 The API takes care of authentication, validation, and sending transactions to Metamorph. The API talks to one or more Metamorph instances using client-based, round-robin load balancing.
 
 To register a callback, the client must add the `X-CallbackUrl` header to the
 request. The callbacker will then send a POST request to the URL specified in the header, with the transaction ID in
-the body. See the [API documentation](https://bitcoin-sv.github.io/arc/api.html) for more information.
+the body. See the [API documentation](https://bsv-blockchain.github.io/arc/api.html) for more information.
 
 You can run the API like this:
 

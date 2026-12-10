@@ -1,7 +1,7 @@
 FROM ubuntu:noble-20251001 AS build-stage
 
 ARG TARGETARCH
-ARG GOVERSION=1.25.1
+ARG GOVERSION=1.26.12
 ARG TARGETOS
 
 # Install packages and install Golang
