@@ -8,14 +8,6 @@
 [![Release](https://img.shields.io/github/release-pre/bitcoin-sv/arc.svg?logo=github&style=flat&v=3)](https://github.com/bitcoin-sv/arc/releases)
 [![Report](https://goreportcard.com/badge/github.com/bitcoin-sv/arc?style=flat&v=3)](https://goreportcard.com/report/github.com/bitcoin-sv/arc)
 [![Makefile Included](https://img.shields.io/badge/Makefile-Supported%20-brightgreen?=flat&logo=probot&v=3)](Makefile)
-<br>
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=bitcoin-sv_arc&metric=bugs)](https://sonarcloud.io/summary/new_code?id=bitcoin-sv_arc)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=bitcoin-sv_arc&metric=coverage)](https://sonarcloud.io/summary/new_code?id=bitcoin-sv_arc)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=bitcoin-sv_arc&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=bitcoin-sv_arc)
-<br>
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=bitcoin-sv_arc&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=bitcoin-sv_arc)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=bitcoin-sv_arc&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=bitcoin-sv_arc)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=bitcoin-sv_arc&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=bitcoin-sv_arc)
 <br/>
 
 </div>
