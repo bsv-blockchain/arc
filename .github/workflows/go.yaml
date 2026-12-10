@@ -16,6 +16,7 @@ on:
       - 'pkg/**'
       - 'go.mod'
       - 'go.sum'
+      - '.github/workflows/go.yaml'
   workflow_dispatch:
 
 jobs:
