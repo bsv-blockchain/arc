@@ -73,8 +73,8 @@ func main() {
 	// or with a base url => /mySubDir/arc/v2/...
 	// arc.RegisterHandlersWithBaseURL(e. blocktx_api, "/mySubDir")
 
-	// Add the echo standard logger
-	e.Use(echomiddleware.Logger())
+	// Add the echo request logger
+	e.Use(echomiddleware.RequestLogger())
 
 	//
 	// /custom section

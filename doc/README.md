@@ -1,6 +1,8 @@
 # **ARC** - Authoritative Response Component
 > Transaction processor for Bitcoin
 
+> **Note:** ARC is in maintenance mode. For new integrations, use [broadcaster](https://github.com/bsv-blockchain/broadcaster): a Teranode-native, P2P-first transaction broadcaster with an ARC-compatible API.
+
 ## Table of Contents
 - [**ARC** - Authoritative Response Component](#arc---authoritative-response-component)
   - [Table of Contents](#table-of-contents)
@@ -121,7 +123,7 @@ stateDiagram-v2
 
 ### API
 
-API is the REST API microservice for interacting with ARC. See the [API documentation](https://bitcoin-sv.github.io/arc/api.html) for more information.
+API is the REST API microservice for interacting with ARC. See the [API documentation](https://bsv-blockchain.github.io/arc/api.html) for more information.
 
 The API takes care of validation and sending transactions to Metamorph. The API talks to one or more Metamorph instances using client-based, round-robin load balancing.
 
@@ -143,7 +145,7 @@ If the client wants to secure its callback endpoint, ARC supports Bearer token a
 
 By default, ARC sends a single callback per request, but the client can modify this behavior by including the `X-CallbackBatch: true` header. All callbacks related to transactions submitted with this header will be sent in batches (with a maximum batch size of `50` callbacks).
 
-By default, callbacks are triggered when the submitted transaction reaches the status `REJECTED` or `MINED`. If the client wishes to receive additional intermediate status updates—such (e.g. `SEEN_IN_ORPHAN_MEMPOOL` or `SEEN_ON_NETWORK`) the `X-FullStatusUpdates` header must be set to true. For more details, refer to the [API documentation](https://bitcoin-sv.github.io/arc/api.html).
+By default, callbacks are triggered when the submitted transaction reaches the status `REJECTED` or `MINED`. If the client wishes to receive additional intermediate status updates—such (e.g. `SEEN_IN_ORPHAN_MEMPOOL` or `SEEN_ON_NETWORK`) the `X-FullStatusUpdates` header must be set to true. For more details, refer to the [API documentation](https://bsv-blockchain.github.io/arc/api.html).
 
 If a transactions is submitted multiple times with differing callback URL or token, then callbacks will then be sent to each callback URL with its specified token.
 
@@ -157,7 +159,7 @@ Metamorph is a microservice that is responsible for processing transactions sent
 
 The Callbacker is a microservice responsible for handling all registered callbacks. It sends `POST` requests to the specified URL, including a `Bearer token` in the `Authorization header` when required, and supports sending callbacks in two distinct ways: either as an individual callback or as a batch of callbacks. When sending a single callback, the service makes a call with just one callback object. Callbacks registered as batchable are sent together in a single request (with a maximum of `50` callbacks per request). By default, batched callbacks are sent at `5s` intervals, though this is configurable.
 
-The specification of the callback objects, along with examples, can be found [here for single](https://github.com/bitcoin-sv/arc/blob/main/doc/api.md#callback) callback and [here for batched](https://github.com/bitcoin-sv/arc/blob/main/doc/api.md#batchedCallbacks) callbacks.
+The specification of the callback objects, along with examples, can be found [here for single](https://github.com/bsv-blockchain/arc/blob/main/doc/api.md#callback) callback and [here for batched](https://github.com/bsv-blockchain/arc/blob/main/doc/api.md#batchedCallbacks) callbacks.
 
 To prevent DDoS attacks on callback receivers, each Callbacker service instance sends callbacks to the specified URLs a limited number of times. This limit is configurable and defaults to a maximum of `10` attempts per callback.
 

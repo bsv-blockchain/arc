@@ -92,7 +92,7 @@ linters:
     exhaustive:
       check:
         - switch
-        - map
+        - mapliteral
     funlen:
       lines: 100
       statements: 50
@@ -194,6 +194,18 @@ linters:
         - name: comment-spacings
           disabled: true
         - name: argument-limit
+          disabled: true
+        # Rules added by revive after golangci-lint v2.5.0; kept off so the
+        # linter bump for go 1.26 does not change the lint surface.
+        - name: package-naming
+          disabled: true
+        - name: use-slices-sort
+          disabled: true
+        - name: enforce-switch-style
+          disabled: true
+        - name: multiline-if-init
+          disabled: true
+        - name: epoch-naming
           disabled: true
     rowserrcheck:
       packages:
