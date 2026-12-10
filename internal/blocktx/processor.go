@@ -1021,11 +1021,11 @@ func (p *Processor) udpdateTxsListFromBlockTxs(blockTxs []store.BlockTransaction
 		}
 		txID := txHash.String()
 
-		txIndex := uint64(merkleIndex)
 		if merkleIndex < 0 {
 			p.logger.Warn("missing merkle tree index for transaction", slog.String("hash", getHashStringNoErr(tx.TxHash)))
 			continue
 		}
+		txIndex := uint64(merkleIndex)
 		bump, err := bc.NewBUMPFromMerkleTreeAndIndex(tx.BlockHeight, merkleTree, txIndex)
 		if err != nil {
 			p.logger.Error("Failed to create bump from Merkle tree and index", slog.String("hash", txID), slog.Int64(merkleTreeIndex, merkleIndex), slog.String(blockHash, bh), slog.String("err", err.Error()))
